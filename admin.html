@@ -43,7 +43,6 @@
           </select>
         </div>
 
-        <!-- NEW OPTIONS FOR TOP 10 & FEATURED -->
         <div class="form-group">
           <label style="color:#ffb703;">Show in TOP 10 Carousel?</label>
           <select id="isTop10">
@@ -64,7 +63,6 @@
         <div class="form-group"><label>Release Year</label><input type="text" id="year" placeholder="e.g. 2026" required></div>
         <div class="form-group"><label>Poster Image Link (URL)</label><input type="url" id="image" required></div>
 
-        <!-- 3 Download Links -->
         <div class="form-group"><label style="color:#ff0f24;">1080p Download Link</label><input type="url" id="link1080p" placeholder="https://..." required></div>
         <div class="form-group"><label style="color:#ff0f24;">720p Download Link</label><input type="url" id="link720p" placeholder="https://..." required></div>
         <div class="form-group"><label style="color:#ff0f24;">480p Download Link</label><input type="url" id="link480p" placeholder="https://..." required></div>
@@ -79,11 +77,12 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getDatabase, ref, push, remove, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDfBdVN2sAEDANO7dDnp6FQGr14IETpEV8",
       authDomain: "movie-4347b.firebaseapp.com",
+      databaseURL: "https://movie-4347b-default-rtdb.firebaseio.com",
       projectId: "movie-4347b",
       storageBucket: "movie-4347b.firebasestorage.app",
       messagingSenderId: "581937350013",
@@ -92,13 +91,14 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    const db = getDatabase(app);
 
-    onSnapshot(collection(db, "movies"), (snapshot) => {
+    onValue(ref(db, 'movies'), (snapshot) => {
       const list = document.getElementById('itemList');
       list.innerHTML = '';
-      snapshot.docs.forEach(docSnap => {
-        const item = docSnap.data();
+      const dataObj = snapshot.val() || {};
+      Object.keys(dataObj).forEach(key => {
+        const item = dataObj[key];
         const div = document.createElement('div');
         div.className = 'item-card';
         div.innerHTML = `
@@ -111,7 +111,7 @@
               ${item.isFeatured === 'yes' ? '<span class="badge-tag" style="background:#ffb703; color:#000;">BANNER</span>' : ''}
             </div>
           </div>
-          <button class="btn-delete" onclick="deleteMovie('${docSnap.id}')">Delete</button>
+          <button class="btn-delete" onclick="deleteMovie('${key}')">Delete</button>
         `;
         list.appendChild(div);
       });
@@ -120,7 +120,7 @@
     document.getElementById('addMovieForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       try {
-        await addDoc(collection(db, "movies"), {
+        await push(ref(db, 'movies'), {
           title: document.getElementById('title').value,
           category: document.getElementById('category').value,
           isTop10: document.getElementById('isTop10').value,
@@ -141,7 +141,7 @@
 
     window.deleteMovie = async function(id) {
       if(confirm('Delete this item globally?')) {
-        await deleteDoc(doc(db, "movies", id));
+        await remove(ref(db, 'movies/' + id));
       }
     };
   </script>
