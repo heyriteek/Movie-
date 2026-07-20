@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>MOVIE HUB - Pro Cinema App</title>
+  <!-- Font Awesome Icons & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #060608;
+      color: #ffffff;
+      line-height: 1.4;
+      padding-bottom: 85px;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Top App Header */
+    .app-header {
+      padding: 16px 16px 10px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(255, 15, 36, 0.2) 0%, #060608 100%);
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      backdrop-filter: blur(14px);
+    }
+
+    .app-title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .app-title span {
+      background: linear-gradient(135deg, #ff0f24 0%, #b80516 100%);
+      color: #fff;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      box-shadow: 0 0 15px rgba(255, 15, 36, 0.7);
+    }
+
+    .app-subtitle {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      color: #9494a0;
+      margin-top: 3px;
+      text-transform: uppercase;
+    }
+
+    .main-container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 12px 16px;
+    }
+
+    /* Page Switcher */
+    .app-page { display: none; animation: fadeIn 0.4s ease; }
+    .app-page.active-page { display: block; }
+
+    /* 16:9 Banner Slider */
+    .banner-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid #ff0f24;
+      box-shadow: 0 0 25px rgba(255, 15, 36, 0.4);
+      margin-bottom: 25px;
+      animation: pulseGlow 4s infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 15px rgba(255, 15, 36, 0.3); }
+      100% { box-shadow: 0 0 30px rgba(255, 15, 36, 0.6); }
+    }
+
+    .slide {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+      transform: scale(1.05);
+      background-size: cover;
+      background-position: center;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .slide.active { opacity: 1; transform: scale(1); }
+
+    .slide-overlay {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(0deg, #060608 15%, rgba(6, 6, 8, 0.35) 65%, transparent 100%);
+      z-index: 1;
+    }
+
+    .slide-content { position: relative; z-index: 2; }
+
+    .red-badge {
+      background: linear-gradient(90deg, #ff0f24, #ff4d5e);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 12px;
+      width: fit-content;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 10px rgba(255, 15, 36, 0.6);
+    }
+
+    .banner-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #fff;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    }
+
+    .banner-meta {
+      font-size: 0.75rem;
+      color: #e2e2e8;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .banner-meta .star { color: #ffb703; }
+
+    .btn-download-banner {
+      background: linear-gradient(135deg, #ff0f24 0%, #b80516 100%);
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 15px rgba(255, 15, 36, 0.5);
+    }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 12px; right: 14px;
+      z-index: 3;
+      display: flex;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 7px; height: 7px;
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      background: #ff0f24;
+      width: 18px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #ff0f24;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .top10-scroll {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 4px 2px 14px;
+      margin-bottom: 25px;
+      scrollbar-width: none;
+    }
+
+    .top10-scroll::-webkit-scrollbar { display: none; }
+
+    .mini-poster {
+      min-width: 130px;
+      width: 130px;
+      aspect-ratio: 1 / 1.5;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      background: #121218;
+      border: 1.5px solid rgba(255, 15, 36, 0.35);
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.7);
+    }
+
+    .mini-poster:active { transform: scale(0.94); border-color: #ff0f24; }
+    .mini-poster img { width: 100%; height: 100%; object-fit: cover; }
+
+    .mini-overlay {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, transparent 40%, rgba(6, 6, 8, 0.95) 100%);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mini-badge-wrap { display: flex; justify-content: space-between; align-items: center; }
+
+    .mini-rank {
+      background: #ff0f24;
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 900;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 10px rgba(255, 15, 36, 0.8);
+    }
+
+    .mini-quality {
+      background: rgba(0, 0, 0, 0.75);
+      border: 1px solid #ff0f24;
+      color: #fff;
+      font-size: 0.55rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .mini-bottom { display: flex; flex-direction: column; gap: 2px; }
+    .mini-rating { font-size: 0.65rem; color: #ffb703; font-weight: 700; }
+    .mini-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #fff;
+    }
+
+    .app-search-box {
+      background: #101016;
+      border: 1.5px solid rgba(255, 15, 36, 0.4);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+      transition: all 0.3s ease;
+    }
+
+    .app-search-box:focus-within {
+      border-color: #ff0f24;
+      box-shadow: 0 0 20px rgba(255, 15, 36, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .app-search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 0.9rem;
+      width: 100%;
+      margin-left: 10px;
+      font-weight: 600;
+    }
+
+    .app-search-box i { color: #ff0f24; font-size: 1.1rem; }
+
+    .movie-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .movie-card {
+      background: #101016;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.6);
+      transition: all 0.3s ease;
+    }
+
+    .movie-card:active { transform: scale(0.96); border-color: rgba(255, 15, 36, 0.6); }
+
+    .movie-poster-wrap { width: 100%; aspect-ratio: 1 / 1.35; overflow: hidden; }
+    .movie-poster-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+    .movie-card-details {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-meta {
+      font-size: 0.72rem;
+      color: #9494a0;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+    }
+
+    .card-btn {
+      margin-top: auto;
+      background: linear-gradient(135deg, #ff0f24 0%, #b80516 100%);
+      color: #fff;
+      border: none;
+      padding: 9px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      width: 100%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(255, 15, 36, 0.35);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(12px);
+      padding: 20px;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal {
+      background: #101016;
+      border: 1.5px solid #ff0f24;
+      border-radius: 22px;
+      padding: 24px;
+      width: 100%;
+      max-width: 360px;
+      position: relative;
+      box-shadow: 0 0 35px rgba(255, 15, 36, 0.4);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 16px;
+      color: #9494a0;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    .modal-title { font-size: 1.15rem; font-weight: 800; text-align: center; }
+    .modal-sub { font-size: 0.82rem; color: #ff0f24; text-align: center; margin-bottom: 18px; font-weight: 700; }
+
+    .opt-box {
+      background: #181820;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .opt-box:active { border-color: #ff0f24; background: rgba(255, 15, 36, 0.15); }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; width: 100%;
+      background: rgba(8, 8, 12, 0.96);
+      border-top: 1px solid rgba(255, 15, 36, 0.35);
+      backdrop-filter: blur(15px);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      z-index: 200;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #71717a;
+      font-size: 0.68rem;
+      font-weight: 700;
+      gap: 3px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item i { font-size: 1.15rem; }
+    .nav-item.active { color: #ff0f24; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-header">
+    <div class="app-title">MOVIE <span>HUB</span></div>
+    <div class="app-subtitle" id="pageSubTitle">WATCH MOVIES & TV SHOWS</div>
+  </div>
+
+  <div class="main-container">
+
+    <!-- HOME PAGE -->
+    <div class="app-page active-page" id="page-home">
+      <div class="banner-card">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80');">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <div class="red-badge">FEATURED #1</div>
+            <div class="banner-title">MISSION: IMPOSSIBLE</div>
+            <div class="banner-meta">
+              <span><i class="fa-solid fa-star star"></i> 8.6</span>
+              <span>2023</span>
+              <span>Action</span>
+            </div>
+            <button class="btn-download-banner" onclick="openModal('Mission: Impossible', '#', '#', '#')"><i class="fa-solid fa-download"></i> Download</button>
+          </div>
+        </div>
+
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?auto=format&fit=crop&w=800&q=80');">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <div class="red-badge">FEATURED #2</div>
+            <div class="banner-title">JOHN WICK 4</div>
+            <div class="banner-meta">
+              <span><i class="fa-solid fa-star star"></i> 8.1</span>
+              <span>2023</span>
+              <span>Action</span>
+            </div>
+            <button class="btn-download-banner" onclick="openModal('John Wick 4', '#', '#', '#')"><i class="fa-solid fa-download"></i> Download</button>
+          </div>
+        </div>
+
+        <div class="slider-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
+
+      <div class="section-title"><i class="fa-solid fa-fire" style="color:#ff0f24;"></i> TOP 10 MOVIES</div>
+      <div class="top10-scroll">
+        <div class="mini-poster" onclick="openModal('John Wick 4', '#', '#', '#')">
+          <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?auto=format&fit=crop&w=300&q=80">
+          <div class="mini-overlay">
+            <div class="mini-badge-wrap"><span class="mini-rank">1</span><span class="mini-quality">HD</span></div>
+            <div class="mini-bottom">
+              <span class="mini-rating"><i class="fa-solid fa-star"></i> 8.1</span>
+              <span class="mini-title">John Wick 4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title"><i class="fa-solid fa-magnifying-glass" style="color:#ff0f24;"></i> Search All Content</div>
+      <div class="app-search-box">
+        <i class="fa-solid fa-search"></i>
+        <input type="text" id="homeSearchInput" placeholder="Type full name to search...">
+      </div>
+
+      <div class="section-title"><i class="fa-solid fa-film" style="color:#ff0f24;"></i> ALL TRENDING CONTENT</div>
+      <div class="movie-grid" id="homeGrid"></div>
+    </div>
+
+    <!-- TV SHOWS PAGE -->
+    <div class="app-page" id="page-tvshows">
+      <div class="section-title"><i class="fa-solid fa-tv" style="color:#ff0f24;"></i> POPULAR TV SHOWS</div>
+      <div class="app-search-box">
+        <i class="fa-solid fa-search"></i>
+        <input type="text" id="tvSearchInput" placeholder="Search TV Shows...">
+      </div>
+      <div class="movie-grid" id="tvGrid"></div>
+    </div>
+
+    <!-- MOVIES PAGE -->
+    <div class="app-page" id="page-movies">
+      <div class="section-title"><i class="fa-solid fa-film" style="color:#ff0f24;"></i> ALL MOVIES</div>
+      <div class="app-search-box">
+        <i class="fa-solid fa-search"></i>
+        <input type="text" id="movieSearchInput" placeholder="Search Movies...">
+      </div>
+      <div class="movie-grid" id="moviesPageGrid"></div>
+    </div>
+
+    <!-- KIDS PAGE -->
+    <div class="app-page" id="page-kids">
+      <div class="section-title"><i class="fa-solid fa-child" style="color:#ff0f24;"></i> KIDS SHOWS</div>
+      <div class="app-search-box">
+        <i class="fa-solid fa-search"></i>
+        <input type="text" id="kidsSearchInput" placeholder="Search Kids Content...">
+      </div>
+      <div class="movie-grid" id="kidsGrid"></div>
+    </div>
+
+  </div>
+
+  <!-- Dynamic Download Modal Popup -->
+  <div class="modal-overlay" id="downloadModal">
+    <div class="modal">
+      <i class="fa-solid fa-xmark modal-close" onclick="closeModal()"></i>
+      <div class="modal-title">Choose Download Quality</div>
+      <div class="modal-sub" id="modalMovieTitle">Movie Name</div>
+
+      <a id="link1080p" href="#" target="_blank" class="opt-box">
+        <div><strong>1024 MB</strong> <span style="font-size:0.75rem; color:#9494a0;">(1080p Full HD)</span></div>
+        <i class="fa-solid fa-download" style="color:#ff0f24;"></i>
+      </a>
+      <a id="link720p" href="#" target="_blank" class="opt-box">
+        <div><strong>720 MB</strong> <span style="font-size:0.75rem; color:#9494a0;">(720p HD)</span></div>
+        <i class="fa-solid fa-download" style="color:#ff0f24;"></i>
+      </a>
+      <a id="link480p" href="#" target="_blank" class="opt-box">
+        <div><strong>460 MB</strong> <span style="font-size:0.75rem; color:#9494a0;">(480p SD)</span></div>
+        <i class="fa-solid fa-download" style="color:#ff0f24;"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="switchTab(this, 'home')"><i class="fa-solid fa-house"></i><span>Home</span></div>
+    <div class="nav-item" onclick="switchTab(this, 'tvshows')"><i class="fa-solid fa-tv"></i><span>TV Shows</span></div>
+    <div class="nav-item" onclick="switchTab(this, 'movies')"><i class="fa-solid fa-film"></i><span>Movies</span></div>
+    <div class="nav-item" onclick="switchTab(this, 'kids')"><i class="fa-solid fa-child"></i><span>Kids</span></div>
+  </div>
+
+  <!-- Firebase Global Sync Script -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDfBdVN2sAEDANO7dDnp6FQGr14IETpEV8",
+      authDomain: "movie-4347b.firebaseapp.com",
+      projectId: "movie-4347b",
+      storageBucket: "movie-4347b.firebasestorage.app",
+      messagingSenderId: "581937350013",
+      appId: "1:581937350013:web:da4d67315a5495f4743814",
+      measurementId: "G-E64EZ38BPP"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let globalDatabase = [];
+
+    // Real-time Firebase Listener
+    onSnapshot(collection(db, "movies"), (snapshot) => {
+      globalDatabase = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      renderAllGrids(globalDatabase);
+    });
+
+    function renderAllGrids(data) {
+      renderGrid('homeGrid', data);
+      renderGrid('tvGrid', data.filter(i => i.category === 'tvshows'));
+      renderGrid('moviesPageGrid', data.filter(i => i.category === 'movies'));
+      renderGrid('kidsGrid', data.filter(i => i.category === 'kids'));
+    }
+
+    function renderGrid(containerId, list) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      if(list.length === 0) {
+        container.innerHTML = '<p style="color:#a1a1aa; padding:10px; grid-column:1/-1;">No movies uploaded yet.</p>';
+        return;
+      }
+      list.forEach(m => {
+        const div = document.createElement('div');
+        div.className = 'movie-card';
+        div.innerHTML = `
+          <div class="movie-poster-wrap"><img src="${m.image}"></div>
+          <div class="movie-card-details">
+            <div class="card-title">${m.title}</div>
+            <div class="card-meta"><span>⭐ ${m.rating}</span><span>${m.year}</span></div>
+            <button class="card-btn" onclick="openModal('${m.title}', '${m.link1080p}', '${m.link720p}', '${m.link480p}')"><i class="fa-solid fa-download"></i> Download</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    window.openModal = function(title, l1080, l720, l480) {
+      document.getElementById('modalMovieTitle').innerText = title;
+      document.getElementById('link1080p').href = l1080 || '#';
+      document.getElementById('link720p').href = l720 || '#';
+      document.getElementById('link480p').href = l480 || '#';
+      document.getElementById('downloadModal').classList.add('active');
+    };
+
+    window.closeModal = function() {
+      document.getElementById('downloadModal').classList.remove('active');
+    };
+
+    window.switchTab = function(element, targetPage) {
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      document.querySelectorAll('.app-page').forEach(page => page.classList.remove('active-page'));
+      element.classList.add('active');
+      document.getElementById(`page-${targetPage}`).classList.add('active-page');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  </script>
+</body>
+</html>
