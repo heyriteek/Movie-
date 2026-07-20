@@ -403,4 +403,38 @@
         const title = card.getAttribute('data-title');
         if(title.includes(searchTerm)) {
           card.style.display = 'flex';
-        } el
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    };
+
+    window.openModal = function(title, l1080, s1080, l720, s720, l480, s480) {
+      document.getElementById('modalMovieTitle').innerText = title;
+      
+      document.getElementById('link1080p').href = l1080 || '#';
+      document.getElementById('span1080p').innerText = `High Bitrate (${s1080 || '1024 MB'})`;
+
+      document.getElementById('link720p').href = l720 || '#';
+      document.getElementById('span720p').innerText = `Standard Quality (${s720 || '720 MB'})`;
+
+      document.getElementById('link480p').href = l480 || '#';
+      document.getElementById('span480p').innerText = `Data Saver (${s480 || '460 MB'})`;
+
+      document.getElementById('downloadModal').classList.add('active');
+    };
+
+    window.closeModal = function() {
+      document.getElementById('downloadModal').classList.remove('active');
+    };
+
+    window.switchTab = function(element, targetPage) {
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      document.querySelectorAll('.app-page').forEach(page => page.classList.remove('active-page'));
+      element.classList.add('active');
+      document.getElementById(`page-${targetPage}`).classList.add('active-page');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  </script>
+</body>
+</html>
