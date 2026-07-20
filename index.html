@@ -3,144 +3,181 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>MOVIE HUB - Pro Cinema App</title>
+  <title>MOVIE HUB - Ultra Cinema OTT</title>
+  
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
-    
-    body { 
-      background-color: #060608; 
-      color: #ffffff; 
-      line-height: 1.4; 
-      padding-top: 14px; 
-      padding-bottom: 100px; 
-      overflow-x: hidden; 
+    :root {
+      --primary-red: #ff0f24;
+      --accent-glow: rgba(255, 15, 36, 0.45);
+      --bg-dark: #040406;
+      --card-bg: rgba(18, 18, 26, 0.75);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --text-main: #ffffff;
+      --text-sub: #9494a0;
     }
-    
-    a { color: inherit; text-decoration: none; }
 
-    .main-container { max-width: 500px; margin: 0 auto; padding: 0 16px; }
-    .app-page { display: none; animation: fadeIn 0.4s ease; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.4;
+      padding-top: 10px;
+      padding-bottom: 110px;
+      overflow-x: hidden;
+      min-height: 100vh;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(255, 15, 36, 0.15) 0%, transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(20, 0, 5, 0.5) 0%, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .main-container { max-width: 520px; margin: 0 auto; padding: 0 16px; }
+
+    .app-page { display: none; animation: pageFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
     .app-page.active-page { display: block; }
 
-    /* Top Banner Slider */
-    .banner-card { 
-      position: relative; 
-      width: 100%; 
-      aspect-ratio: 16 / 9; 
-      border-radius: 22px; 
-      overflow: hidden; 
-      border: 2px solid #ff0f24; 
-      box-shadow: 0 0 25px rgba(255, 15, 36, 0.4); 
-      margin-bottom: 25px; 
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    
-    .slide { 
-      position: absolute; 
-      top: 0; left: 0; width: 100%; height: 100%; 
-      opacity: 0; 
-      transition: opacity 0.8s ease, transform 0.8s ease; 
-      transform: scale(1.05); 
-      background-size: cover; 
-      background-position: center; 
-      padding: 16px; 
-      display: flex; 
-      flex-direction: column; 
-      justify-content: flex-end; 
-    }
-    
-    .slide.active { opacity: 1; transform: scale(1); }
-    .slide-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(0deg, #060608 15%, rgba(6, 6, 8, 0.35) 65%, transparent 100%); z-index: 1; }
-    .slide-content { position: relative; z-index: 2; }
-    .red-badge { background: linear-gradient(90deg, #ff0f24, #ff4d5e); color: #fff; font-size: 0.65rem; font-weight: 900; padding: 3px 10px; border-radius: 12px; width: fit-content; margin-bottom: 6px; text-transform: uppercase; }
-    .banner-title { font-size: 1.15rem; font-weight: 800; line-height: 1.2; color: #fff; margin-bottom: 4px; text-transform: uppercase; }
-    .banner-meta { font-size: 0.75rem; color: #e2e2e8; display: flex; gap: 10px; align-items: center; margin-bottom: 10px; font-weight: 600; }
-    .btn-download-banner { background: linear-gradient(135deg, #ff0f24 0%, #b80516 100%); color: #fff; border: none; padding: 8px 18px; border-radius: 10px; font-size: 0.8rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 
-    /* Sections */
-    .section-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-    .top10-scroll { display: flex; gap: 14px; overflow-x: auto; padding: 4px 2px 14px; margin-bottom: 25px; scrollbar-width: none; }
+    /* Top Hero Banner Slider */
+    .banner-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 15, 36, 0.5);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8), 0 0 25px var(--accent-glow);
+      margin-bottom: 28px;
+      background: #09090d;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      opacity: 0;
+      transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s ease;
+      transform: scale(1.06);
+      background-size: cover;
+      background-position: center;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .slide.active { opacity: 1; transform: scale(1); }
+
+    .slide-overlay {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(0deg, #040406 18%, rgba(4, 4, 6, 0.4) 65%, transparent 100%);
+      z-index: 1;
+    }
+
+    .slide-content { position: relative; z-index: 2; }
+
+    .red-badge {
+      background: linear-gradient(90deg, #ff0f24, #ff5263);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 20px;
+      width: fit-content;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 15px rgba(255, 15, 36, 0.6);
+    }
+
+    .banner-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.9);
+    }
+
+    .banner-meta { font-size: 0.78rem; color: #e2e2e8; display: flex; gap: 12px; align-items: center; margin-bottom: 12px; font-weight: 700; }
+    .banner-meta i { color: #ffb703; }
+
+    .btn-download-banner {
+      background: linear-gradient(135deg, #ff0f24 0%, #b80516 100%);
+      color: #fff;
+      border: none;
+      padding: 9px 22px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(255, 15, 36, 0.5);
+    }
+
+    .section-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; letter-spacing: 0.5px; text-transform: uppercase; }
+    .section-title i { color: var(--primary-red); filter: drop-shadow(0 0 8px var(--primary-red)); }
+
+    /* Top 10 Horizontal Carousel */
+    .top10-scroll { display: flex; gap: 16px; overflow-x: auto; padding: 6px 2px 18px; margin-bottom: 25px; scrollbar-width: none; }
     .top10-scroll::-webkit-scrollbar { display: none; }
 
-    .mini-poster { min-width: 130px; width: 130px; aspect-ratio: 1 / 1.5; border-radius: 18px; overflow: hidden; position: relative; background: #121218; border: 1.5px solid rgba(255, 15, 36, 0.35); flex-shrink: 0; cursor: pointer; }
+    .mini-poster {
+      min-width: 135px; width: 135px; aspect-ratio: 1 / 1.5; border-radius: 20px; overflow: hidden; position: relative; background: var(--card-bg); border: 1.5px solid rgba(255, 15, 36, 0.3); flex-shrink: 0; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+    }
+
     .mini-poster img { width: 100%; height: 100%; object-fit: cover; }
-    .mini-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, transparent 40%, rgba(6, 6, 8, 0.95) 100%); padding: 8px; display: flex; flex-direction: column; justify-content: space-between; }
-    .mini-rank { background: #ff0f24; color: #fff; font-size: 0.65rem; font-weight: 900; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .mini-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, transparent 40%, rgba(4, 4, 6, 0.95) 100%); padding: 10px; display: flex; flex-direction: column; justify-content: space-between; }
+    .mini-rank { background: linear-gradient(135deg, #ff0f24, #b80516); color: #fff; font-size: 0.75rem; font-weight: 900; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 12px rgba(255, 15, 36, 0.9); }
+    .mini-bottom { display: flex; flex-direction: column; gap: 3px; }
+    .mini-rating { font-size: 0.72rem; color: #ffb703; font-weight: 800; }
+    .mini-title { font-size: 0.82rem; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; }
 
-    .app-search-box { background: #101016; border: 1.5px solid rgba(255, 15, 36, 0.4); border-radius: 16px; padding: 12px 16px; display: flex; align-items: center; margin-bottom: 25px; }
-    .app-search-box input { background: transparent; border: none; outline: none; color: #fff; font-size: 0.9rem; width: 100%; margin-left: 10px; font-weight: 600; }
-    .app-search-box i { color: #ff0f24; }
+    /* Search Bar */
+    .app-search-box { background: rgba(18, 18, 26, 0.8); border: 1.5px solid rgba(255, 15, 36, 0.35); border-radius: 18px; padding: 13px 18px; display: flex; align-items: center; margin-bottom: 28px; box-shadow: 0 8px 25px rgba(0,0,0,0.5); backdrop-filter: blur(12px); }
+    .app-search-box input { background: transparent; border: none; outline: none; color: #fff; font-size: 0.92rem; width: 100%; margin-left: 12px; font-weight: 600; }
+    .app-search-box i { color: var(--primary-red); font-size: 1.15rem; }
 
-    .movie-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
-    .movie-card { background: #101016; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
-    .movie-poster-wrap { width: 100%; aspect-ratio: 1 / 1.35; overflow: hidden; }
+    /* Cinema Grid Layout */
+    .movie-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 25px; }
+    .movie-card { background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 8px 20px rgba(0,0,0,0.6); backdrop-filter: blur(10px); }
+    .movie-poster-wrap { width: 100%; aspect-ratio: 1 / 1.38; overflow: hidden; }
     .movie-poster-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .movie-card-details { padding: 12px; display: flex; flex-direction: column; flex-grow: 1; }
-    .card-title { font-size: 0.88rem; font-weight: 800; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .card-meta { font-size: 0.72rem; color: #9494a0; margin-bottom: 10px; display: flex; justify-content: space-between; font-weight: 600; }
-    .card-btn { margin-top: auto; background: linear-gradient(135deg, #ff0f24 0%, #b80516 100%); color: #fff; border: none; padding: 9px; border-radius: 10px; font-size: 0.78rem; font-weight: 800; width: 100%; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .movie-card-details { padding: 12px; display: flex; flex-direction: column; flex-grow: 1; background: linear-gradient(180deg, rgba(18, 18, 26, 0.6) 0%, #0d0d14 100%); }
+    .card-title { font-size: 0.9rem; font-weight: 800; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; }
+    .card-meta { font-size: 0.74rem; color: var(--text-sub); margin-bottom: 12px; display: flex; justify-content: space-between; font-weight: 700; }
+    .card-meta span i { color: #ffb703; margin-right: 3px; }
+    .card-btn { margin-top: auto; background: linear-gradient(135deg, #ff0f24 0%, #b80516 100%); color: #fff; border: none; padding: 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 800; width: 100%; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; box-shadow: 0 4px 15px rgba(255, 15, 36, 0.35); }
 
-    /* Modal */
-    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.88); display: none; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(12px); padding: 20px; }
+    /* Dynamic Download Glass Modal */
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.88); display: none; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(16px); padding: 20px; }
     .modal-overlay.active { display: flex; }
-    .modal { background: #101016; border: 1.5px solid #ff0f24; border-radius: 22px; padding: 24px; width: 100%; max-width: 360px; position: relative; }
-    .modal-close { position: absolute; top: 16px; right: 16px; color: #9494a0; cursor: pointer; font-size: 1.2rem; }
-    .modal-title { font-size: 1.15rem; font-weight: 800; text-align: center; }
-    .modal-sub { font-size: 0.82rem; color: #ff0f24; text-align: center; margin-bottom: 18px; font-weight: 700; }
-    .opt-box { background: #181820; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; cursor: pointer; }
+    .modal { background: rgba(16, 16, 24, 0.95); border: 1.5px solid var(--primary-red); border-radius: 26px; padding: 26px; width: 100%; max-width: 380px; position: relative; box-shadow: 0 0 40px rgba(255, 15, 36, 0.4); }
+    .modal-close { position: absolute; top: 18px; right: 18px; color: var(--text-sub); cursor: pointer; font-size: 1.3rem; }
+    .modal-title { font-size: 1.2rem; font-weight: 900; text-align: center; }
+    .modal-sub { font-size: 0.85rem; color: var(--primary-red); text-align: center; margin-bottom: 20px; font-weight: 800; }
 
-    /* 🔥 Redesigned Pro Floating Bottom Footer Nav */
-    .bottom-nav { 
-      position: fixed; 
-      bottom: 15px; 
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 32px);
-      max-width: 460px;
-      background: rgba(16, 16, 22, 0.85); 
-      border: 1px solid rgba(255, 15, 36, 0.4); 
-      backdrop-filter: blur(20px); 
-      -webkit-backdrop-filter: blur(20px);
-      display: flex; 
-      justify-content: space-around; 
-      padding: 8px 10px; 
-      border-radius: 26px;
-      z-index: 200; 
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 15, 36, 0.2);
-    }
+    .opt-box { background: rgba(28, 28, 40, 0.8); border: 1px solid var(--glass-border); border-radius: 16px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; cursor: pointer; }
+    .opt-box:active { border-color: var(--primary-red); background: rgba(255, 15, 36, 0.15); }
 
-    .nav-item { 
-      display: flex; 
-      flex-direction: column; 
-      align-items: center; 
-      color: #71717a; 
-      font-size: 0.65rem; 
-      font-weight: 700; 
-      gap: 4px; 
-      cursor: pointer; 
-      padding: 6px 12px;
-      border-radius: 16px;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-    }
-
-    .nav-item i { font-size: 1.2rem; transition: transform 0.3s ease; }
-
-    .nav-item.active { 
-      color: #ffffff; 
-      background: linear-gradient(135deg, rgba(255, 15, 36, 0.25) 0%, rgba(184, 5, 22, 0.1) 100%);
-      border: 1px solid rgba(255, 15, 36, 0.5);
-      box-shadow: 0 0 12px rgba(255, 15, 36, 0.3);
-    }
-
-    .nav-item.active i {
-      color: #ff0f24;
-      transform: translateY(-2px) scale(1.1);
-      text-shadow: 0 0 10px rgba(255, 15, 36, 0.8);
-    }
-
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    /* Floating Bottom Nav */
+    .bottom-nav { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); width: calc(100% - 32px); max-width: 460px; background: rgba(14, 14, 20, 0.85); border: 1px solid rgba(255, 15, 36, 0.45); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: flex; justify-content: space-around; padding: 8px 10px; border-radius: 28px; z-index: 200; box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85), 0 0 20px var(--accent-glow); }
+    .nav-item { display: flex; flex-direction: column; align-items: center; color: #71717a; font-size: 0.65rem; font-weight: 800; gap: 4px; cursor: pointer; padding: 7px 14px; border-radius: 18px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .nav-item i { font-size: 1.25rem; }
+    .nav-item.active { color: #ffffff; background: linear-gradient(135deg, rgba(255, 15, 36, 0.3) 0%, rgba(184, 5, 22, 0.12) 100%); border: 1px solid rgba(255, 15, 36, 0.6); box-shadow: 0 0 15px rgba(255, 15, 36, 0.35); }
+    .nav-item.active i { color: var(--primary-red); }
   </style>
 </head>
 <body>
@@ -149,89 +186,88 @@
 
     <!-- HOME PAGE -->
     <div class="app-page active-page" id="page-home">
-      <!-- Top Banner Slider (Directly on Top) -->
       <div class="banner-card" id="bannerSliderContainer">
-        <p style="padding: 20px; text-align: center; color: #9494a0;">Loading Featured Items...</p>
+        <p style="padding: 30px; text-align: center; color: var(--text-sub);">Loading Cinema Banners...</p>
       </div>
 
-      <div class="section-title"><i class="fa-solid fa-fire" style="color:#ff0f24;"></i> TOP 10 MOVIES</div>
+      <div class="section-title"><i class="fa-solid fa-fire"></i> TOP 10 TRENDING</div>
       <div class="top10-scroll" id="top10Container">
-        <p style="padding: 10px; color: #9494a0;">No Top 10 Items Selected.</p>
+        <p style="padding: 10px; color: var(--text-sub);">No Top 10 items selected.</p>
       </div>
 
-      <div class="section-title"><i class="fa-solid fa-magnifying-glass" style="color:#ff0f24;"></i> Search All Content</div>
+      <div class="section-title"><i class="fa-solid fa-magnifying-glass"></i> Quick Search</div>
       <div class="app-search-box">
         <i class="fa-solid fa-search"></i>
-        <input type="text" id="homeSearchInput" placeholder="Type full name to search...">
+        <input type="text" id="homeSearchInput" placeholder="Type title name to filter..." oninput="filterMovies('homeGrid', this.value)">
       </div>
 
-      <div class="section-title"><i class="fa-solid fa-film" style="color:#ff0f24;"></i> ALL TRENDING CONTENT</div>
+      <div class="section-title"><i class="fa-solid fa-film"></i> RECENT RELEASES</div>
       <div class="movie-grid" id="homeGrid"></div>
     </div>
 
     <!-- TV SHOWS PAGE -->
     <div class="app-page" id="page-tvshows">
-      <div class="section-title"><i class="fa-solid fa-tv" style="color:#ff0f24;"></i> POPULAR TV SHOWS</div>
+      <div class="section-title"><i class="fa-solid fa-tv"></i> POPULAR TV SERIES</div>
       <div class="app-search-box">
         <i class="fa-solid fa-search"></i>
-        <input type="text" id="tvSearchInput" placeholder="Search TV Shows...">
+        <input type="text" placeholder="Search TV Shows..." oninput="filterMovies('tvGrid', this.value)">
       </div>
       <div class="movie-grid" id="tvGrid"></div>
     </div>
 
     <!-- MOVIES PAGE -->
     <div class="app-page" id="page-movies">
-      <div class="section-title"><i class="fa-solid fa-film" style="color:#ff0f24;"></i> ALL MOVIES</div>
+      <div class="section-title"><i class="fa-solid fa-film"></i> EXPLORE MOVIES</div>
       <div class="app-search-box">
         <i class="fa-solid fa-search"></i>
-        <input type="text" id="movieSearchInput" placeholder="Search Movies...">
+        <input type="text" placeholder="Search Movies..." oninput="filterMovies('moviesPageGrid', this.value)">
       </div>
       <div class="movie-grid" id="moviesPageGrid"></div>
     </div>
 
     <!-- KIDS PAGE -->
     <div class="app-page" id="page-kids">
-      <div class="section-title"><i class="fa-solid fa-child" style="color:#ff0f24;"></i> KIDS SHOWS</div>
+      <div class="section-title"><i class="fa-solid fa-child"></i> KIDS & ANIMATION</div>
       <div class="app-search-box">
         <i class="fa-solid fa-search"></i>
-        <input type="text" id="kidsSearchInput" placeholder="Search Kids Content...">
+        <input type="text" placeholder="Search Kids Content..." oninput="filterMovies('kidsGrid', this.value)">
       </div>
       <div class="movie-grid" id="kidsGrid"></div>
     </div>
 
   </div>
 
-  <!-- Download Modal -->
+  <!-- Dynamic Download Quality Modal -->
   <div class="modal-overlay" id="downloadModal">
     <div class="modal">
       <i class="fa-solid fa-xmark modal-close" onclick="closeModal()"></i>
-      <div class="modal-title">Choose Download Quality</div>
+      <div class="modal-title">Select Quality</div>
       <div class="modal-sub" id="modalMovieTitle">Movie Name</div>
 
       <a id="link1080p" href="#" target="_blank" class="opt-box">
-        <div><strong>1024 MB</strong> <span style="font-size:0.75rem; color:#9494a0;">(1080p Full HD)</span></div>
-        <i class="fa-solid fa-download" style="color:#ff0f24;"></i>
+        <div><strong>1080p Full HD</strong> <span id="span1080p" style="font-size:0.75rem; color:var(--text-sub); display:block;">High Bitrate (1024 MB)</span></div>
+        <i class="fa-solid fa-download" style="color:var(--primary-red);"></i>
       </a>
       <a id="link720p" href="#" target="_blank" class="opt-box">
-        <div><strong>720 MB</strong> <span style="font-size:0.75rem; color:#9494a0;">(720p HD)</span></div>
-        <i class="fa-solid fa-download" style="color:#ff0f24;"></i>
+        <div><strong>720p HD</strong> <span id="span720p" style="font-size:0.75rem; color:var(--text-sub); display:block;">Standard Quality (720 MB)</span></div>
+        <i class="fa-solid fa-download" style="color:var(--primary-red);"></i>
       </a>
       <a id="link480p" href="#" target="_blank" class="opt-box">
-        <div><strong>460 MB</strong> <span style="font-size:0.75rem; color:#9494a0;">(480p SD)</span></div>
-        <i class="fa-solid fa-download" style="color:#ff0f24;"></i>
+        <div><strong>480p Mobile</strong> <span id="span480p" style="font-size:0.75rem; color:var(--text-sub); display:block;">Data Saver (460 MB)</span></div>
+        <i class="fa-solid fa-download" style="color:var(--primary-red);"></i>
       </a>
     </div>
   </div>
 
-  <!-- Floating Footer Bottom Nav Bar -->
+  <!-- Floating Bottom Navigation -->
   <div class="bottom-nav">
     <div class="nav-item active" onclick="switchTab(this, 'home')"><i class="fa-solid fa-house"></i><span>Home</span></div>
-    <div class="nav-item" onclick="switchTab(this, 'tvshows')"><i class="fa-solid fa-tv"></i><span>TV Shows</span></div>
+    <div class="nav-item" onclick="switchTab(this, 'tvshows')"><i class="fa-solid fa-tv"></i><span>Series</span></div>
     <div class="nav-item" onclick="switchTab(this, 'movies')"><i class="fa-solid fa-film"></i><span>Movies</span></div>
     <div class="nav-item" onclick="switchTab(this, 'kids')"><i class="fa-solid fa-child"></i><span>Kids</span></div>
   </div>
 
-  <!-- Realtime Database Global Sync Script -->
+  <!-- Realtime Database Script -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
@@ -250,22 +286,33 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
+    let rawDataStore = [];
+    let sliderTimer = null;
+
     onValue(ref(db, 'movies'), (snapshot) => {
       const dataObj = snapshot.val() || {};
-      const data = Object.keys(dataObj).map(key => ({ id: key, ...dataObj[key] }));
-      renderFeaturedSlider(data.filter(i => i.isFeatured === 'yes'));
-      renderTop10(data.filter(i => i.isTop10 === 'yes'));
-      renderAllGrids(data);
+      rawDataStore = Object.keys(dataObj).map(key => ({ id: key, ...dataObj[key] }));
+      
+      const featuredItems = rawDataStore.filter(i => i.isFeatured === 'yes');
+      const top10Items = rawDataStore.filter(i => i.isTop10 === 'yes');
+      const normalItems = rawDataStore.filter(i => i.isFeatured !== 'yes' && i.isTop10 !== 'yes');
+
+      renderFeaturedSlider(featuredItems);
+      renderTop10(top10Items);
+      renderAllGrids(normalItems);
     });
 
-    function renderFeaturedSlider(featuredList) {
+    function renderFeaturedSlider(list) {
       const container = document.getElementById('bannerSliderContainer');
       container.innerHTML = '';
-      if(featuredList.length === 0) {
-        container.innerHTML = '<div style="padding:30px; text-align:center; color:#9494a0;">No Featured Movies Set</div>';
+      if(sliderTimer) clearInterval(sliderTimer);
+
+      if(list.length === 0) {
+        container.innerHTML = '<div style="padding:40px; text-align:center; color:var(--text-sub);">No Banner Items Set</div>';
         return;
       }
-      featuredList.forEach((m, idx) => {
+
+      list.forEach((m, idx) => {
         const slide = document.createElement('div');
         slide.className = `slide ${idx === 0 ? 'active' : ''}`;
         slide.style.backgroundImage = `url('${m.image}')`;
@@ -274,31 +321,41 @@
           <div class="slide-content">
             <div class="red-badge">FEATURED #${idx+1}</div>
             <div class="banner-title">${m.title}</div>
-            <div class="banner-meta"><span>⭐ ${m.rating}</span><span>${m.year}</span></div>
-            <button class="btn-download-banner" onclick="openModal('${m.title}', '${m.link1080p}', '${m.link720p}', '${m.link480p}')"><i class="fa-solid fa-download"></i> Download</button>
+            <div class="banner-meta"><span><i class="fa-solid fa-star"></i> ${m.rating}</span><span>${m.year}</span></div>
+            <button class="btn-download-banner" onclick="openModal('${m.title}', '${m.link1080p}', '${m.size1080p}', '${m.link720p}', '${m.size720p}', '${m.link480p}', '${m.size480p}')"><i class="fa-solid fa-download"></i> Download</button>
           </div>
         `;
         container.appendChild(slide);
       });
+
+      if(list.length > 1) {
+        let current = 0;
+        const slides = container.querySelectorAll('.slide');
+        sliderTimer = setInterval(() => {
+          slides[current].classList.remove('active');
+          current = (current + 1) % slides.length;
+          slides[current].classList.add('active');
+        }, 4000);
+      }
     }
 
     function renderTop10(top10List) {
       const container = document.getElementById('top10Container');
       container.innerHTML = '';
       if(top10List.length === 0) {
-        container.innerHTML = '<p style="color:#9494a0; padding:10px;">No Top 10 Items Selected.</p>';
+        container.innerHTML = '<p style="color:var(--text-sub); padding:10px;">No Top 10 items selected.</p>';
         return;
       }
       top10List.forEach((m, idx) => {
         const div = document.createElement('div');
         div.className = 'mini-poster';
-        div.onclick = () => openModal(m.title, m.link1080p, m.link720p, m.link480p);
+        div.onclick = () => openModal(m.title, m.link1080p, m.size1080p, m.link720p, m.size720p, m.link480p, m.size480p);
         div.innerHTML = `
           <img src="${m.image}">
           <div class="mini-overlay">
-            <div class="mini-badge-wrap"><span class="mini-rank">${idx+1}</span></div>
+            <div class="mini-rank">#${idx+1}</div>
             <div class="mini-bottom">
-              <span class="mini-rating">⭐ ${m.rating}</span>
+              <span class="mini-rating"><i class="fa-solid fa-star"></i> ${m.rating}</span>
               <span class="mini-title">${m.title}</span>
             </div>
           </div>
@@ -318,43 +375,32 @@
       const container = document.getElementById(containerId);
       container.innerHTML = '';
       if(list.length === 0) {
-        container.innerHTML = '<p style="color:#a1a1aa; padding:10px; grid-column:1/-1;">No content uploaded yet.</p>';
+        container.innerHTML = '<p style="color:var(--text-sub); padding:10px; grid-column:1/-1;">No content uploaded yet.</p>';
         return;
       }
       list.forEach(m => {
         const div = document.createElement('div');
         div.className = 'movie-card';
+        div.setAttribute('data-title', m.title.toLowerCase());
         div.innerHTML = `
           <div class="movie-poster-wrap"><img src="${m.image}"></div>
           <div class="movie-card-details">
             <div class="card-title">${m.title}</div>
-            <div class="card-meta"><span>⭐ ${m.rating}</span><span>${m.year}</span></div>
-            <button class="card-btn" onclick="openModal('${m.title}', '${m.link1080p}', '${m.link720p}', '${m.link480p}')"><i class="fa-solid fa-download"></i> Download</button>
+            <div class="card-meta"><span><i class="fa-solid fa-star"></i> ${m.rating}</span><span>${m.year}</span></div>
+            <button class="card-btn" onclick="openModal('${m.title}', '${m.link1080p}', '${m.size1080p}', '${m.link720p}', '${m.size720p}', '${m.link480p}', '${m.size480p}')"><i class="fa-solid fa-download"></i> Download</button>
           </div>
         `;
         container.appendChild(div);
       });
     }
 
-    window.openModal = function(title, l1080, l720, l480) {
-      document.getElementById('modalMovieTitle').innerText = title;
-      document.getElementById('link1080p').href = l1080 || '#';
-      document.getElementById('link720p').href = l720 || '#';
-      document.getElementById('link480p').href = l480 || '#';
-      document.getElementById('downloadModal').classList.add('active');
-    };
+    window.filterMovies = function(containerId, query) {
+      const container = document.getElementById(containerId);
+      const cards = container.getElementsByClassName('movie-card');
+      const searchTerm = query.toLowerCase().trim();
 
-    window.closeModal = function() {
-      document.getElementById('downloadModal').classList.remove('active');
-    };
-
-    window.switchTab = function(element, targetPage) {
-      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-      document.querySelectorAll('.app-page').forEach(page => page.classList.remove('active-page'));
-      element.classList.add('active');
-      document.getElementById(`page-${targetPage}`).classList.add('active-page');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-  </script>
-</body>
-</html>
+      Array.from(cards).forEach(card => {
+        const title = card.getAttribute('data-title');
+        if(title.includes(searchTerm)) {
+          card.style.display = 'flex';
+        } el
